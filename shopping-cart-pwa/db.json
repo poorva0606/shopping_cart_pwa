@@ -2,31 +2,684 @@
   "products": [
     {
       "id": "1",
-      "name": "Laptop",
-      "price": 55000
+      "productName": "Men's Casual Shirt",
+      "description": "Comfortable cotton casual shirt suitable for everyday wear.",
+      "price": 799,
+      "category": "mens",
+      "image": "https://images.unsplash.com/photo-1603252109303-2751441dd157?w=500"
     },
     {
       "id": "2",
-      "name": "Headphones",
-      "price": 2000
+      "productName": "Men's Denim Jacket",
+      "description": "Stylish blue denim jacket with a modern fit.",
+      "price": 1499,
+      "category": "mens",
+      "image": "https://images.unsplash.com/photo-1551028719-00167b16eac5?w=500"
     },
     {
       "id": "3",
-      "name": "Keyboard",
-      "price": 1500
+      "productName": "Men's White T-Shirt",
+      "description": "Premium cotton white t-shirt for casual everyday styling.",
+      "price": 499,
+      "category": "mens",
+      "image": "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=500"
     },
     {
       "id": "4",
-      "name": "Mouse",
-      "price": 800
+      "productName": "Men's Black Hoodie",
+      "description": "Warm and comfortable hoodie with a stylish design.",
+      "price": 999,
+      "category": "mens",
+      "image": "https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=500"
     },
     {
       "id": "5",
-      "name": "Smart Watch",
-      "price": 3000
+      "productName": "Men's Slim Fit Jeans",
+      "description": "Classic slim fit denim jeans with a comfortable stretch.",
+      "price": 1299,
+      "category": "mens",
+      "image": "https://images.unsplash.com/photo-1542272604-787c3835535d?w=500"
+    },
+    {
+      "id": "6",
+      "productName": "Men's Formal Shirt",
+      "description": "Elegant formal shirt suitable for office and business meetings.",
+      "price": 1099,
+      "category": "mens",
+      "image": "https://images.unsplash.com/photo-1598033129183-c4f50c736f10?w=500"
+    },
+    {
+      "id": "7",
+      "productName": "Men's Track Pants",
+      "description": "Lightweight and flexible track pants for workouts and casual wear.",
+      "price": 699,
+      "category": "mens",
+      "image": "https://images.unsplash.com/photo-1552902865-b72c031ac5ea?w=500"
+    },
+    {
+      "id": "8",
+      "productName": "Men's Sports Shoes",
+      "description": "Comfortable sports shoes designed for running and daily activities.",
+      "price": 1899,
+      "category": "mens",
+      "image": "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500"
+    },
+    {
+      "id": "9",
+      "productName": "Men's Leather Belt",
+      "description": "Classic leather belt with a durable metal buckle.",
+      "price": 599,
+      "category": "mens",
+      "image": "https://images.unsplash.com/photo-1624222247344-550fb8b3b8f7?w=500"
+    },
+    {
+      "id": "10",
+      "productName": "Men's Wrist Watch",
+      "description": "Elegant wrist watch with a premium design for everyday use.",
+      "price": 2499,
+      "category": "mens",
+      "image": "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500"
+    },
+    {
+      "id": "11",
+      "productName": "Men's Polo T-Shirt",
+      "description": "Smart casual polo t-shirt made with breathable cotton fabric.",
+      "price": 699,
+      "category": "mens",
+      "image": "https://images.unsplash.com/photo-1625910513413-5fc45e9e4d6e?w=500"
+    },
+    {
+      "id": "12",
+      "productName": "Men's Cargo Pants",
+      "description": "Comfortable cargo pants with multiple utility pockets.",
+      "price": 1199,
+      "category": "mens",
+      "image": "https://images.unsplash.com/photo-1517438476312-10d79c077509?w=500"
+    },
+    {
+      "id": "13",
+      "productName": "Men's Winter Jacket",
+      "description": "Warm winter jacket designed to provide comfort in cold weather.",
+      "price": 2199,
+      "category": "mens",
+      "image": "https://images.unsplash.com/photo-1544923246-77307dd654cb?w=500"
+    },
+    {
+      "id": "14",
+      "productName": "Men's Running Shorts",
+      "description": "Lightweight sports shorts suitable for running and gym workouts.",
+      "price": 499,
+      "category": "mens",
+      "image": "https://images.unsplash.com/photo-1565693413579-8a4e6c2a1b7a?w=500"
+    },
+    {
+      "id": "15",
+      "productName": "Men's Formal Trousers",
+      "description": "Slim fit formal trousers suitable for office and special occasions.",
+      "price": 1399,
+      "category": "mens",
+      "image": "https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?w=500"
+    },
+    {
+      "id": "16",
+      "productName": "Men's Sneakers",
+      "description": "Trendy everyday sneakers with a comfortable cushioned sole.",
+      "price": 1799,
+      "category": "mens",
+      "image": "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500"
+    },
+    {
+      "id": "17",
+      "productName": "Men's Sunglasses",
+      "description": "Modern sunglasses with UV protection and stylish frames.",
+      "price": 899,
+      "category": "mens",
+      "image": "https://images.unsplash.com/photo-1511499767150-a48a237f0083?w=500"
+    },
+    {
+      "id": "18",
+      "productName": "Men's Printed Shirt",
+      "description": "Fashionable printed shirt perfect for casual outings and parties.",
+      "price": 899,
+      "category": "mens",
+      "image": "https://images.unsplash.com/photo-1603252109303-2751441dd157?w=500"
+    },
+    {
+      "id": "19",
+      "productName": "Men's Sweatshirt",
+      "description": "Soft and cozy sweatshirt suitable for daily winter wear.",
+      "price": 1099,
+      "category": "mens",
+      "image": "https://images.unsplash.com/photo-1578681994506-b8f463449011?w=500"
+    },
+    {
+      "id": "20",
+      "productName": "Men's Wallet",
+      "description": "Compact and stylish wallet with multiple card slots.",
+      "price": 499,
+      "category": "mens",
+      "image": "https://images.unsplash.com/photo-1627123424574-724758594e93?w=500"
+    },
+    {
+      "id": "21",
+      "productName": "Men's Kurta",
+      "description": "Traditional cotton kurta suitable for festivals and special occasions.",
+      "price": 1199,
+      "category": "mens",
+      "image": "https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=500"
+    },
+    {
+      "id": "22",
+      "productName": "Men's Sleeveless Gym Vest",
+      "description": "Breathable gym vest designed for comfortable workout sessions.",
+      "price": 399,
+      "category": "mens",
+      "image": "https://images.unsplash.com/photo-1581655353564-df123a1eb820?w=500"
+    },
+    {
+      "id": "23",
+      "productName": "Men's Casual Shoes",
+      "description": "Versatile casual shoes suitable for everyday outfits.",
+      "price": 1599,
+      "category": "mens",
+      "image": "https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?w=500"
+    },
+    {
+      "id": "24",
+      "productName": "Men's Checked Shirt",
+      "description": "Classic checked shirt with a comfortable regular fit.",
+      "price": 849,
+      "category": "mens",
+      "image": "https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=500"
+    },
+    {
+      "id": "25",
+      "productName": "Men's Winter Sweater",
+      "description": "Soft knitted sweater providing warmth and comfort during winter.",
+      "price": 1299,
+      "category": "mens",
+      "image": "https://images.unsplash.com/photo-1576566588028-4147f3842f27?w=500"
+    },
+    {
+      "id": "26",
+      "productName": "Women's Floral Dress",
+      "description": "Beautiful floral printed dress suitable for casual outings and parties.",
+      "price": 1299,
+      "category": "womens",
+      "image": "https://images.unsplash.com/photo-1496747611176-843222e1e57c?w=500"
+    },
+    {
+      "id": "27",
+      "productName": "Women's Denim Jeans",
+      "description": "Stylish slim fit denim jeans with comfortable stretch fabric.",
+      "price": 1199,
+      "category": "womens",
+      "image": "https://images.unsplash.com/photo-1541099649105-f69ad21f3246?w=500"
+    },
+    {
+      "id": "28",
+      "productName": "Women's White Top",
+      "description": "Elegant white casual top perfect for everyday styling.",
+      "price": 699,
+      "category": "womens",
+      "image": "https://images.unsplash.com/photo-1551163943-3f6a855d1153?w=500"
+    },
+    {
+      "id": "29",
+      "productName": "Women's Handbag",
+      "description": "Premium stylish handbag with spacious compartments.",
+      "price": 1799,
+      "category": "womens",
+      "image": "https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=500"
+    },
+    {
+      "id": "30",
+      "productName": "Women's Sneakers",
+      "description": "Comfortable lightweight sneakers for everyday activities.",
+      "price": 1599,
+      "category": "womens",
+      "image": "https://images.unsplash.com/photo-1543163521-1bf539c55dd2?w=500"
+    },
+    {
+      "id": "31",
+      "productName": "Women's Kurti",
+      "description": "Traditional printed kurti made with soft breathable fabric.",
+      "price": 899,
+      "category": "womens",
+      "image": "https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=500"
+    },
+    {
+      "id": "32",
+      "productName": "Women's Winter Jacket",
+      "description": "Warm and fashionable jacket designed for winter comfort.",
+      "price": 2199,
+      "category": "womens",
+      "image": "https://images.unsplash.com/photo-1548624149-f32a0b5e1a9a?w=500"
+    },
+    {
+      "id": "33",
+      "productName": "Women's Sunglasses",
+      "description": "Trendy sunglasses with stylish frames and UV protection.",
+      "price": 799,
+      "category": "womens",
+      "image": "https://images.unsplash.com/photo-1511499767150-a48a237f0083?w=500"
+    },
+    {
+      "id": "34",
+      "productName": "Women's Wrist Watch",
+      "description": "Elegant wrist watch with a minimal and modern design.",
+      "price": 1499,
+      "category": "womens",
+      "image": "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500"
+    },
+    {
+      "id": "35",
+      "productName": "Women's High Heels",
+      "description": "Stylish high heels suitable for parties and special occasions.",
+      "price": 1899,
+      "category": "womens",
+      "image": "https://images.unsplash.com/photo-1543163521-1bf539c55dd2?w=500"
+    },
+    {
+      "id": "36",
+      "productName": "Women's Black T-Shirt",
+      "description": "Classic black cotton t-shirt for comfortable daily wear.",
+      "price": 499,
+      "category": "womens",
+      "image": "https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?w=500"
+    },
+    {
+      "id": "37",
+      "productName": "Women's Blazer",
+      "description": "Professional slim fit blazer suitable for office and formal events.",
+      "price": 1999,
+      "category": "womens",
+      "image": "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=500"
+    },
+    {
+      "id": "38",
+      "productName": "Women's Party Gown",
+      "description": "Elegant party gown designed for weddings and celebrations.",
+      "price": 2499,
+      "category": "womens",
+      "image": "https://images.unsplash.com/photo-1566174053879-31528523f8ae?w=500"
+    },
+    {
+      "id": "39",
+      "productName": "Women's Crossbody Bag",
+      "description": "Compact crossbody bag perfect for travel and everyday use.",
+      "price": 999,
+      "category": "womens",
+      "image": "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=500"
+    },
+    {
+      "id": "40",
+      "productName": "Women's Cardigan",
+      "description": "Soft knitted cardigan providing warmth and style during winter.",
+      "price": 1099,
+      "category": "womens",
+      "image": "https://images.unsplash.com/photo-1434389677669-e08b4cac3105?w=500"
+    },
+    {
+      "id": "41",
+      "productName": "Women's Printed Saree",
+      "description": "Beautiful traditional printed saree suitable for festive occasions.",
+      "price": 1599,
+      "category": "womens",
+      "image": "https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=500"
+    },
+    {
+      "id": "42",
+      "productName": "Women's Sports Leggings",
+      "description": "Stretchable and breathable leggings suitable for workouts and yoga.",
+      "price": 699,
+      "category": "womens",
+      "image": "https://images.unsplash.com/photo-1506629905607-d9c297d4e6c7?w=500"
+    },
+    {
+      "id": "43",
+      "productName": "Women's Backpack",
+      "description": "Lightweight backpack with multiple compartments for daily use.",
+      "price": 1299,
+      "category": "womens",
+      "image": "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=500"
+    },
+    {
+      "id": "44",
+      "productName": "Women's Casual Shirt",
+      "description": "Comfortable casual shirt with a relaxed fit and modern style.",
+      "price": 849,
+      "category": "womens",
+      "image": "https://images.unsplash.com/photo-1598554747436-c9293d6a588f?w=500"
+    },
+    {
+      "id": "45",
+      "productName": "Women's Winter Sweater",
+      "description": "Cozy knitted sweater suitable for everyday winter outfits.",
+      "price": 1199,
+      "category": "womens",
+      "image": "https://images.unsplash.com/photo-1576566588028-4147f3842f27?w=500"
+    },
+    {
+      "id": "46",
+      "productName": "Kids Cotton T-Shirt",
+      "description": "Soft cotton t-shirt designed for comfortable everyday wear.",
+      "price": 399,
+      "category": "kids",
+      "image": "https://images.unsplash.com/photo-1503919005314-30d93d07d823?w=500"
+    },
+    {
+      "id": "47",
+      "productName": "Kids Denim Jeans",
+      "description": "Comfortable denim jeans with an adjustable waist for kids.",
+      "price": 699,
+      "category": "kids",
+      "image": "https://images.unsplash.com/photo-1471286174890-9c112ffca5b4?w=500"
+    },
+    {
+      "id": "48",
+      "productName": "Kids Party Dress",
+      "description": "Beautiful party dress for birthdays and special occasions.",
+      "price": 999,
+      "category": "kids",
+      "image": "https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?w=500"
+    },
+    {
+      "id": "49",
+      "productName": "Kids Sports Shoes",
+      "description": "Lightweight and comfortable sports shoes for active kids.",
+      "price": 899,
+      "category": "kids",
+      "image": "https://images.unsplash.com/photo-1514989940723-e8e51635b782?w=500"
+    },
+    {
+      "id": "50",
+      "productName": "Kids School Backpack",
+      "description": "Spacious and lightweight school backpack with multiple pockets.",
+      "price": 799,
+      "category": "kids",
+      "image": "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=500"
+    },
+    {
+      "id": "51",
+      "productName": "Kids Hoodie",
+      "description": "Warm and soft hoodie perfect for comfortable winter wear.",
+      "price": 649,
+      "category": "kids",
+      "image": "https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?w=500"
+    },
+    {
+      "id": "52",
+      "productName": "Kids Shorts",
+      "description": "Lightweight cotton shorts suitable for summer activities.",
+      "price": 349,
+      "category": "kids",
+      "image": "https://images.unsplash.com/photo-1471286174890-9c112ffca5b4?w=500"
+    },
+    {
+      "id": "53",
+      "productName": "Kids Cartoon T-Shirt",
+      "description": "Colorful printed t-shirt made with soft and breathable fabric.",
+      "price": 449,
+      "category": "kids",
+      "image": "https://images.unsplash.com/photo-1503919005314-30d93d07d823?w=500"
+    },
+    {
+      "id": "54",
+      "productName": "Kids Winter Jacket",
+      "description": "Warm padded jacket designed to keep children comfortable in winter.",
+      "price": 1299,
+      "category": "kids",
+      "image": "https://images.unsplash.com/photo-1544923246-77307dd654cb?w=500"
+    },
+    {
+      "id": "55",
+      "productName": "Kids Sneakers",
+      "description": "Stylish everyday sneakers with a comfortable cushioned sole.",
+      "price": 999,
+      "category": "kids",
+      "image": "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500"
+    },
+    {
+      "id": "56",
+      "productName": "Kids Toy Car",
+      "description": "Colorful toy racing car designed for fun indoor and outdoor play.",
+      "price": 299,
+      "category": "kids",
+      "image": "https://images.unsplash.com/photo-1594787318286-3d835c1d207f?w=500"
+    },
+    {
+      "id": "57",
+      "productName": "Kids Teddy Bear",
+      "description": "Soft and cuddly teddy bear suitable for children.",
+      "price": 499,
+      "category": "kids",
+      "image": "https://images.unsplash.com/photo-1559454403-b8fb88521f11?w=500"
+    },
+    {
+      "id": "58",
+      "productName": "Kids Building Blocks",
+      "description": "Colorful building blocks that encourage creativity and learning.",
+      "price": 599,
+      "category": "kids",
+      "image": "https://images.unsplash.com/photo-1599623560574-39d485900c95?w=500"
+    },
+    {
+      "id": "59",
+      "productName": "Kids Water Bottle",
+      "description": "Reusable lightweight water bottle suitable for school and travel.",
+      "price": 249,
+      "category": "kids",
+      "image": "https://images.unsplash.com/photo-1602143407151-7111542de6e8?w=500"
+    },
+    {
+      "id": "60",
+      "productName": "Kids School Shoes",
+      "description": "Durable and comfortable shoes designed for everyday school use.",
+      "price": 699,
+      "category": "kids",
+      "image": "https://images.unsplash.com/photo-1514989940723-e8e51635b782?w=500"
+    },
+    {
+      "id": "61",
+      "productName": "Kids Printed Pajamas",
+      "description": "Soft and breathable pajama set for a comfortable night's sleep.",
+      "price": 599,
+      "category": "kids",
+      "image": "https://images.unsplash.com/photo-1503919005314-30d93d07d823?w=500"
+    },
+    {
+      "id": "62",
+      "productName": "Kids Sunglasses",
+      "description": "Lightweight colorful sunglasses for outdoor activities.",
+      "price": 299,
+      "category": "kids",
+      "image": "https://images.unsplash.com/photo-1511499767150-a48a237f0083?w=500"
+    },
+    {
+      "id": "63",
+      "productName": "Kids Bicycle",
+      "description": "Colorful children's bicycle designed for fun outdoor rides.",
+      "price": 3499,
+      "category": "kids",
+      "image": "https://images.unsplash.com/photo-1485965120184-e220f721d03e?w=500"
+    },
+    {
+      "id": "64",
+      "productName": "Kids Cap",
+      "description": "Comfortable adjustable cap for outdoor play and sunny days.",
+      "price": 249,
+      "category": "kids",
+      "image": "https://images.unsplash.com/photo-1588850561407-ed78c282e89b?w=500"
+    },
+    {
+      "id": "65",
+      "productName": "Kids Story Book",
+      "description": "Colorful illustrated story book for children's reading and learning.",
+      "price": 199,
+      "category": "kids",
+      "image": "https://images.unsplash.com/photo-1512820790803-83ca734da794?w=500"
+    },
+    {
+      "id": "66",
+      "productName": "Wireless Headphones",
+      "description": "Wireless over-ear headphones with comfortable cushions and clear sound.",
+      "price": 2499,
+      "category": "electronics",
+      "image": "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500"
+    },
+    {
+      "id": "67",
+      "productName": "Smartphone",
+      "description": "Modern smartphone with a high-resolution display and powerful performance.",
+      "price": 14999,
+      "category": "electronics",
+      "image": "https://images.unsplash.com/photo-1511709268805-4e9042af9f23?w=500"
+    },
+    {
+      "id": "68",
+      "productName": "Laptop",
+      "description": "Lightweight laptop suitable for productivity, entertainment and everyday work.",
+      "price": 45999,
+      "category": "electronics",
+      "image": "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=500"
+    },
+    {
+      "id": "69",
+      "productName": "Smart Watch",
+      "description": "Smart watch with activity tracking and smart notifications.",
+      "price": 2999,
+      "category": "electronics",
+      "image": "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500"
+    },
+    {
+      "id": "70",
+      "productName": "Bluetooth Speaker",
+      "description": "Portable Bluetooth speaker delivering clear and powerful audio.",
+      "price": 1799,
+      "category": "electronics",
+      "image": "https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?w=500"
+    },
+    {
+      "id": "71",
+      "productName": "Wireless Earbuds",
+      "description": "Compact wireless earbuds with a charging case and quality sound.",
+      "price": 1499,
+      "category": "electronics",
+      "image": "https://images.unsplash.com/photo-1606220945770-b5b6c2c55bf1?w=500"
+    },
+    {
+      "id": "72",
+      "productName": "Digital Camera",
+      "description": "Digital camera designed to capture high-quality photos and videos.",
+      "price": 24999,
+      "category": "electronics",
+      "image": "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=500"
+    },
+    {
+      "id": "73",
+      "productName": "Gaming Mouse",
+      "description": "Ergonomic gaming mouse with responsive buttons and precise tracking.",
+      "price": 999,
+      "category": "electronics",
+      "image": "https://images.unsplash.com/photo-1527814050087-3793815479db?w=500"
+    },
+    {
+      "id": "74",
+      "productName": "Mechanical Keyboard",
+      "description": "Mechanical keyboard with responsive keys for gaming and typing.",
+      "price": 2499,
+      "category": "electronics",
+      "image": "https://images.unsplash.com/photo-1587829741301-dc798b83add3?w=500"
+    },
+    {
+      "id": "75",
+      "productName": "Tablet",
+      "description": "Portable tablet with a large touchscreen for entertainment and work.",
+      "price": 12999,
+      "category": "electronics",
+      "image": "https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?w=500"
+    },
+    {
+      "id": "76",
+      "productName": "Power Bank",
+      "description": "Portable power bank for charging smartphones and other devices.",
+      "price": 1199,
+      "category": "electronics",
+      "image": "https://images.unsplash.com/photo-1609592424848-2c7d4d6a0f2b?w=500"
+    },
+    {
+      "id": "77",
+      "productName": "LED Monitor",
+      "description": "Full HD LED monitor suitable for office work and entertainment.",
+      "price": 8999,
+      "category": "electronics",
+      "image": "https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?w=500"
+    },
+    {
+      "id": "78",
+      "productName": "Gaming Controller",
+      "description": "Ergonomic gaming controller with comfortable buttons and responsive controls.",
+      "price": 1999,
+      "category": "electronics",
+      "image": "https://images.unsplash.com/photo-1592840496694-26d035b52b48?w=500"
+    },
+    {
+      "id": "79",
+      "productName": "Wireless Charger",
+      "description": "Convenient wireless charging pad compatible with supported devices.",
+      "price": 899,
+      "category": "electronics",
+      "image": "https://images.unsplash.com/photo-1591290619762-c588a4c3b6b8?w=500"
+    },
+    {
+      "id": "80",
+      "productName": "DSLR Camera Lens",
+      "description": "Versatile camera lens suitable for portraits and everyday photography.",
+      "price": 8999,
+      "category": "electronics",
+      "image": "https://images.unsplash.com/photo-1617005082133-548c4dd27f35?w=500"
+    },
+    {
+      "id": "81",
+      "productName": "USB Flash Drive",
+      "description": "Compact USB flash drive for storing and transferring digital files.",
+      "price": 499,
+      "category": "electronics",
+      "image": "https://images.unsplash.com/photo-1618410320928-25228d811631?w=500"
+    },
+    {
+      "id": "82",
+      "productName": "Wi-Fi Router",
+      "description": "High-speed wireless router for reliable home and office connectivity.",
+      "price": 1899,
+      "category": "electronics",
+      "image": "https://images.unsplash.com/photo-1606904825846-647eb07f5be2?w=500"
+    },
+    {
+      "id": "83",
+      "productName": "Smart TV",
+      "description": "Smart LED television with a high-definition display for home entertainment.",
+      "price": 28999,
+      "category": "electronics",
+      "image": "https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?w=500"
+    },
+    {
+      "id": "84",
+      "productName": "Portable Projector",
+      "description": "Compact projector suitable for home movie nights and presentations.",
+      "price": 7999,
+      "category": "electronics",
+      "image": "https://images.unsplash.com/photo-1535016120720-40c646be5580?w=500"
+    },
+    {
+      "id": "85",
+      "productName": "Electric Trimmer",
+      "description": "Rechargeable electric trimmer designed for convenient personal grooming.",
+      "price": 1299,
+      "category": "electronics",
+      "image": "https://images.unsplash.com/photo-1621607512214-68297480165e?w=500"
     }
   ],
-
-  
   "cart": []
 }
