@@ -1,6 +1,6 @@
 import React from 'react'
 import { useState , useEffect } from "react"
-import { getProducts } from '../Services/API'
+import { getProducts , addToCart } from '../Services/API'
 import "./WomenCollection.css"
 
 const WomenCollection = () => {
@@ -35,7 +35,7 @@ const WomenCollection = () => {
                             <h3>{product.productName}</h3>
                             <p>{product.description}</p>
                             <h4>₹{product.price}</h4>
-                            <button>Add to Cart</button>
+                            <button onClick={() => addToCart(product)}>Add to Cart</button>
                             </div>
 
                         </div>

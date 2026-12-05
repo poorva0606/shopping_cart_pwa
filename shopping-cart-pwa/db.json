@@ -681,5 +681,6 @@
       "image": "https://images.unsplash.com/photo-1621607512214-68297480165e?w=500"
     }
   ],
-  "cart": []
+  "cart": [],
+  "$schema": "./node_modules/json-server/schema.json"
 }
