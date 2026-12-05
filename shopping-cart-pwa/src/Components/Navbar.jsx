@@ -12,6 +12,7 @@ const Navbar = () => {
         <Link to='/womens'>Womens</Link>
         <Link to='/kids'>Kids</Link>
         <Link to='/electronics'>Electronics</Link>
+        <Link to='/cart'>Cart</Link>
       </div>
     </nav>
   )

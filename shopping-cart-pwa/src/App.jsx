@@ -6,6 +6,7 @@ import MenCollection from './Components/MenCollection'
 import WomenCollection from './Components/WomenCollection'
 import KidsCollection from './Components/KidsCollection'
 import Electronics from './Components/Electronics'
+import Cart from './Components/Cart'
 import Navbar from './Components/Navbar'
 
 const App = () => {
@@ -17,6 +18,7 @@ const App = () => {
         <Route path="/womens" element={<WomenCollection />} />
         <Route path="/kids" element={<KidsCollection />} />
         <Route path="/electronics" element={<Electronics />} />
+        <Route path="/cart" element={<Cart />} />
       </Routes>
     </div>
   )
