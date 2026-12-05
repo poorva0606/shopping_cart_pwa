@@ -1,0 +1,148 @@
+
+.men-container {
+    padding: 30px 50px;
+}
+
+.men-container h1 {
+    text-align: center;
+    font-size: 30px;
+    margin-bottom: 35px;
+    color: #222;
+}
+
+.products {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 25px;
+}
+
+.product-card {
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    overflow: hidden;
+    background-color: white;
+}
+
+.product-card img {
+    width: 100%;
+    height: 250px;
+    object-fit: contain;
+    padding: 10px;
+}
+
+.product-info {
+    padding: 15px;
+}
+
+.product-info h3 {
+    font-size: 18px;
+    margin-bottom: 10px;
+}
+
+.product-info p {
+    font-size: 14px;
+    color: #666;
+    margin-bottom: 12px;
+    line-height: 1.5;
+}
+
+.product-info h4 {
+    font-size: 18px;
+    margin-bottom: 15px;
+    color: #222;
+}
+
+.product-info button {
+    width: 100%;
+    padding: 11px;
+    background-color: black;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.product-info button:hover {
+    background-color: #444;
+}
+
+/* Tablets */
+@media (max-width: 1024px) {
+    .products {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .men-container {
+        padding: 25px;
+    }
+}
+
+/* Small Tablets */
+@media (max-width: 768px) {
+    .products {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 18px;
+    }
+
+    .men-container {
+        padding: 20px;
+    }
+
+    .product-card img {
+        height: 220px;
+    }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+    .products {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+
+    .men-container {
+        padding: 15px 10px;
+    }
+
+    .men-container h1 {
+        font-size: 23px;
+        margin-bottom: 20px;
+    }
+
+    .product-card img {
+        height: 150px;
+    }
+
+    .product-info {
+        padding: 10px;
+    }
+
+    .product-info h3 {
+        font-size: 14px;
+    }
+
+    .product-info p {
+        font-size: 12px;
+    }
+
+    .product-info h4 {
+        font-size: 15px;
+    }
+
+    .product-info button {
+        font-size: 12px;
+        padding: 9px 5px;
+    }
+}
+
+/* Very Small Mobile */
+@media (max-width: 300px) {
+    .products {
+        grid-template-columns: 1fr;
+    }
+
+    .product-card img {
+        height: 200px;
+    }
+}
