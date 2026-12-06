@@ -1,24 +1,45 @@
-import React from "react"
-import { getProducts , addToCart } from "../Services/API"
-import { useState, useEffect } from "react"
+
+import React, { useEffect, useState } from 'react'
+import { getProducts, addToCart } from '../Services/API'
+import { saveProducts, getLocalProducts } from '../Services/IndexedDB'
 import "./MenCollection.css"
 
-const MenCollection = () => {
+const MensCollection = () => {
 
     const [products, setProducts] = useState([])
 
     useEffect(() => {
-        const fetchProducts = async () => {
-            const data = await getProducts()
-            
-            const mensProducts = data.filter((product) =>{
-              return product.category === "mens"
-            })
 
-            setProducts(mensProducts)
+        const fetchProducts = async () => {
+
+            try {
+                const data = await getProducts()
+
+                const mens = data.filter((product) => {
+                    return product.category === "mens"
+                })
+
+                setProducts(mens)
+
+                await saveProducts(mens)
+            }
+
+            catch (error) {
+
+                console.log("Fetching from IndexedDB")
+
+                const localProducts = await getLocalProducts()
+
+                const mens = localProducts.filter((product) => {
+                    return product.category === "mens"
+                })
+
+                setProducts(mens)
+            }
         }
 
         fetchProducts()
+
     }, [])
 
     return (
@@ -30,13 +51,17 @@ const MenCollection = () => {
                 {
                     products.map((product) => (
                         <div key={product.id} className="product-card">
-                            <img src={product.image} alt={product.name} />
 
-                            <div className = "product-info">
-                            <h3>{product.productName}</h3>
-                            <p>{product.description}</p>
-                            <h4>₹{product.price}</h4>
-                            <button onClick={() => addToCart(product)}>Add to Cart</button>
+                            <img src={product.image} alt={product.productName} />
+
+                            <div className="product-info">
+                                <h3>{product.productName}</h3>
+                                <p>{product.description}</p>
+                                <h4>₹{product.price}</h4>
+
+                                <button onClick={() => addToCart(product)}>
+                                    Add to Cart
+                                </button>
                             </div>
 
                         </div>
@@ -48,4 +73,4 @@ const MenCollection = () => {
     )
 }
 
-export default MenCollection
+export default MensCollection

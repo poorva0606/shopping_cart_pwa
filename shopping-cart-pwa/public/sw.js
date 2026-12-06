@@ -1,4 +1,5 @@
-const CACHE_NAME = "shopping-app-v1"
+
+const CACHE_NAME = "shopping-app-v3"
 
 const APP_FILES = [
     "/",
@@ -26,28 +27,6 @@ event.waitUntil(
                 //add all files at once in cache
                 await cache.addAll(APP_FILES)
 
-                //fetch manifest.json
-                const response = await fetch("/.vite/manifest.json")
-                const manifest = await response.json()
-
-                //extract asset paths
-                const assets = Object.values(manifest).flatMap((item) => {
-                    return [
-                        item.file,
-                        ...(item.css || []),
-                        ...(item.assets || [])
-                    ]
-                })
-                
-
-                //remove duplicate files
-                const uniqueAssets = [...new Set(assets)]
-
-                //map adds / before every file path and then they all are added to cache
-                await cache.addAll(
-                    uniqueAssets.map((file) => "/" + file)
-                )
-
                 await self.skipWaiting()
 
             })
@@ -74,15 +53,16 @@ self.addEventListener("activate" , (event)=>{
                     }
                 })
             )
-        })
+        }).then(() => self.clients.claim()) //This allows the activated Service Worker
+        // to take control of eligible open pages within its scope without waiting for a navigation
+
     )
 
 
     console.log("Service Worker Activated!!");
 
 
-//This allows the activated Service Worker to take control of eligible open pages within its scope without waiting for a navigation
-    event.waitUntil(self.clients.claim());
+
 })
 
 
@@ -94,28 +74,45 @@ self.addEventListener("activate" , (event)=>{
 
 self.addEventListener("fetch", (event) => {
 
-    //This checks whether the browser is navigating to a page.
+    // Check whether the browser is opening a page
     if (event.request.mode === "navigate") {
 
-        // If internet is available, it fetches the requested page.
+        // First try to fetch the page from the network
         event.respondWith(
             fetch(event.request)
+                .catch(async () => {
 
-            // If the network request fails, it displays offline.html
-                .catch(() => {
-                    return caches.match("/offline.html")
+                    // If offline, show the cached home page
+                    return await caches.match("/") ||
+                           await caches.match("/offline.html")
+
                 })
         )
     }
 
-
-    //For CSS, JavaScript, images and other resources, it checks the cache first. 
-    // If the resource isn't cached, it tries the network.
+    // Handle CSS, JavaScript, images and other files
     else {
+
         event.respondWith(
             caches.match(event.request)
                 .then((cachedResponse) => {
-                    return cachedResponse || fetch(event.request)
+
+                    // If file is available in cache, return it
+                    if (cachedResponse) {
+                        return cachedResponse
+                    }
+
+                    // Otherwise, fetch it from the network
+                    return fetch(event.request)
+                        .then(async (response) => {
+
+                            // Save the fetched file in cache
+                            const cache = await caches.open(CACHE_NAME)
+
+                            await cache.put(event.request, response.clone())
+
+                            return response
+                        })
                 })
         )
     }

@@ -1,6 +1,6 @@
 
 import { createRoot } from 'react-dom/client'
-
+import { dbPromise } from './Services/IndexedDB.js'
 import App from './App.jsx'
 import { BrowserRouter } from 'react-router-dom'
 
@@ -26,3 +26,13 @@ if ("serviceWorker" in navigator) {
 
     })
 }
+
+
+//to check whether db objects are created or not
+dbPromise.then((db) => {
+    console.log("IndexedDB Created Successfully!")
+    console.log("Database Name:", db.name)
+    console.log("Object Stores:", Array.from(db.objectStoreNames))
+}).catch((error) => {
+    console.log("IndexedDB Error:", error)
+})

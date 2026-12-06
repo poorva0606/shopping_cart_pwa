@@ -8,5 +8,5 @@ export default defineConfig({
     apply: 'serve',
   },
   plugins: [react()],
-  build: { manifest: true }
+  build: { manifest: 'vite-manifest.json' }
 })
