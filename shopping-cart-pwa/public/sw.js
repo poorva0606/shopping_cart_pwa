@@ -16,21 +16,47 @@ self.addEventListener("install" , (event)=>{
 
 
 //create/open cache
-    event.waitUntil(
+event.waitUntil(
         caches.open(CACHE_NAME)
-            .then((cache) => {
-                console.log("Cache Opened")
+            .then(async (cache) => {
 
-                //cache.addall will add all the files at once 
-                return cache.addAll(APP_FILES)
+                console.log("Cache Opened")
+                
+
+                //add all files at once in cache
+                await cache.addAll(APP_FILES)
+
+                //fetch manifest.json
+                const response = await fetch("/.vite/manifest.json")
+                const manifest = await response.json()
+
+                //extract asset paths
+                const assets = Object.values(manifest).flatMap((item) => {
+                    return [
+                        item.file,
+                        ...(item.css || []),
+                        ...(item.assets || [])
+                    ]
+                })
+                
+
+                //remove duplicate files
+                const uniqueAssets = [...new Set(assets)]
+
+                //map adds / before every file path and then they all are added to cache
+                await cache.addAll(
+                    uniqueAssets.map((file) => "/" + file)
+                )
+
+                await self.skipWaiting()
+
             })
     )
 
+    console.log("Service Worker Installed!")
 
-    console.log("Service Worker Installed!");
+})
 
-    self.skipWaiting();
-});
 
 
 //activate event
