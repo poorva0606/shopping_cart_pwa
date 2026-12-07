@@ -1,7 +1,7 @@
 
 import React, { useEffect, useState } from 'react'
 import { getCart, updateCartQuantity, removeFromCart } from '../Services/API'
-import { saveCart, getLocalCart } from '../Services/IndexedDB'
+import { saveCart, getLocalCart , addToSyncQueue} from '../Services/IndexedDB'
 import "./Cart.css"
 
 const Cart = () => {
@@ -37,6 +37,8 @@ useEffect(() => {
     // Increase quantity
     const increaseQuantity = async (item) => {
 
+        const newQuantity = item.quantity + 1
+
         const updatedCart = cart.map((product) => {
             if (product.id === item.id) {
                 return { ...product, quantity: product.quantity + 1 }
@@ -49,18 +51,35 @@ useEffect(() => {
         // Save updated cart in IndexedDB
         await saveCart(updatedCart)
 
-        // Update backend if online
-        if (navigator.onLine) {
-            try {
-                await updateCartQuantity(item.id, item.quantity + 1)
-            } catch (error) {
-                console.log("Cart saved locally")
+        try {
+            // Update backend only if online and item has a backend ID
+            if (navigator.onLine && !String(item.id).startsWith("local-")) {
+
+                await updateCartQuantity(item.id, newQuantity)
+
+            } else {
+
+                throw new Error("Save quantity operation for later")
+
             }
+
+        } catch (error) {
+
+            // Store quantity operation for synchronization
+            await addToSyncQueue({
+                type: "quantity",
+                productId: item.productId,
+                quantity: newQuantity
+            })
+
+            console.log("Quantity operation saved in SyncQueue")
         }
     }
 
     // Decrease quantity
     const decreaseQuantity = async (item) => {
+
+        const newQuantity = item.quantity - 1
 
         if (item.quantity > 1) {
 
@@ -76,19 +95,34 @@ useEffect(() => {
             // Save updated cart in IndexedDB
             await saveCart(updatedCart)
 
-            // Update backend if online
-            if (navigator.onLine) {
-                try {
-                    await updateCartQuantity(item.id, item.quantity - 1)
-                } catch (error) {
-                    console.log("Cart saved locally")
+            try {
+                if (navigator.onLine && !String(item.id).startsWith("local-")) {
+
+                    await updateCartQuantity(item.id, newQuantity)
+
+                } else {
+
+                    throw new Error("Save quantity operation for later")
+
                 }
+
+            } catch (error) {
+
+                await addToSyncQueue({
+                    type: "quantity",
+                    productId: item.productId,
+                    quantity: newQuantity
+                })
+
+                console.log("Quantity operation saved in SyncQueue")
             }
         }
     }
 
     // Remove item from cart
     const deleteItem = async (id) => {
+
+        const item = cart.find((product) => product.id === id)
 
         const updatedCart = cart.filter((item) => item.id !== id)
 
@@ -97,13 +131,25 @@ useEffect(() => {
         // Save updated cart in IndexedDB
         await saveCart(updatedCart)
 
-        // Remove from backend if online
-        if (navigator.onLine) {
-            try {
+    try {
+            if (navigator.onLine && !String(id).startsWith("local-")) {
+
                 await removeFromCart(id)
-            } catch (error) {
-                console.log("Cart saved locally")
+
+            } else {
+
+                throw new Error("Save delete operation for later")
+
             }
+
+        } catch (error) {
+
+            await addToSyncQueue({
+                type: "delete",
+                productId: item.productId
+            })
+
+            console.log("Delete operation saved in SyncQueue")
         }
     }
 
