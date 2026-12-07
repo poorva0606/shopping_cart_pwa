@@ -1,7 +1,7 @@
 
 import React, { useEffect, useState } from 'react'
 import { getProducts, addToCart, getCart } from '../Services/API'
-import { saveProducts, getLocalProducts, saveCart, getLocalCart , addToSyncQueue , getSyncQueue} from '../Services/IndexedDB'
+import { saveProducts, getLocalProducts, saveCart, getLocalCart , addToSyncQueue , getSyncQueue,  registerBackgroundSync} from '../Services/IndexedDB'
 import "./Electronics.css"
 import { syncCart } from '../Services/Sync' 
 
@@ -142,6 +142,8 @@ useEffect(() => {
                     type: "add",
                     product: product
                 })
+
+                await registerBackgroundSync()
     
     
         const queue = await getSyncQueue()

@@ -119,3 +119,30 @@ export const clearSyncQueue = async () => {
 
     await db.clear("syncQueue")
 }
+
+
+// Register background sync
+export const registerBackgroundSync = async () => {
+
+    try {
+
+        const registration = await navigator.serviceWorker.ready
+
+        if (registration.sync) {
+
+            await registration.sync.register("sync-cart")
+
+            console.log("Background Sync Registered")
+
+        } else {
+
+            console.log("Background Sync is not supported")
+
+        }
+
+    } catch (error) {
+
+        console.log("Background Sync Registration Error:", error)
+
+    }
+}

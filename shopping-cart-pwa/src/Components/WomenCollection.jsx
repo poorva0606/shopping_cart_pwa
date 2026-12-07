@@ -1,7 +1,7 @@
 
 import React, { useEffect, useState } from 'react'
 import { getProducts, addToCart, getCart } from '../Services/API'
-import { saveProducts, getLocalProducts, saveCart, getLocalCart  ,  addToSyncQueue , getSyncQueue} from '../Services/IndexedDB'
+import { saveProducts, getLocalProducts, saveCart, getLocalCart  ,  addToSyncQueue , getSyncQueue,  registerBackgroundSync} from '../Services/IndexedDB'
 import "./WomenCollection.css"
 import { syncCart } from '../Services/Sync' 
 
@@ -139,6 +139,8 @@ const WomensCollection = () => {
                             type: "add",
                             product: product
                         })
+
+                        await registerBackgroundSync()
 
                         const queue = await getSyncQueue()
                         console.log("Current Sync Queue:", queue)

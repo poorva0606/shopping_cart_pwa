@@ -1,7 +1,7 @@
 
 import React, { useEffect, useState } from 'react'
 import { getCart, updateCartQuantity, removeFromCart } from '../Services/API'
-import { saveCart, getLocalCart , addToSyncQueue} from '../Services/IndexedDB'
+import { saveCart, getLocalCart , addToSyncQueue , registerBackgroundSync} from '../Services/IndexedDB'
 import "./Cart.css"
 
 const Cart = () => {
@@ -72,6 +72,8 @@ useEffect(() => {
                 quantity: newQuantity
             })
 
+            await registerBackgroundSync()
+
             console.log("Quantity operation saved in SyncQueue")
         }
     }
@@ -114,6 +116,8 @@ useEffect(() => {
                     quantity: newQuantity
                 })
 
+                await registerBackgroundSync()
+
                 console.log("Quantity operation saved in SyncQueue")
             }
         }
@@ -148,6 +152,8 @@ useEffect(() => {
                 type: "delete",
                 productId: item.productId
             })
+
+            await registerBackgroundSync()
 
             console.log("Delete operation saved in SyncQueue")
         }
