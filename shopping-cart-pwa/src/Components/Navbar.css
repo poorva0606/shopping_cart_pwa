@@ -1,3 +1,4 @@
+
 * {
   margin: 0;
   padding: 0;
@@ -11,19 +12,24 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 15px 7%;
+  padding: 15px 5%;
+  gap: 20px;
+  flex-wrap: wrap;
 }
 
 .logo {
   color: white;
   font-size: 26px;
   font-weight: 700;
+  white-space: nowrap;
 }
 
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 35px;
+  justify-content: flex-end;
+  gap: 25px;
+  flex-wrap: wrap;
 }
 
 .nav-links a {
@@ -31,38 +37,54 @@
   text-decoration: none;
   font-size: 16px;
   font-weight: 500;
-  transition: 0.3s;
+  white-space: nowrap;
 }
 
 .nav-links a:hover {
   color: #93c5fd;
 }
 
-/* Tablet */
-@media (max-width: 768px) {
-  .navbar {
-    padding: 15px 4%;
-  }
-
-  .logo {
-    font-size: 22px;
-  }
-
-  .nav-links {
-    gap: 18px;
-  }
-
-  .nav-links a {
-    font-size: 14px;
-  }
+.connection-status {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 7px 12px;
+  border-radius: 20px;
+  white-space: nowrap;
 }
 
-/* Mobile */
-@media (max-width: 480px) {
+.status-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.connection-status.online {
+  color: #bbf7d0;
+  background-color: #14532d;
+}
+
+.connection-status.online .status-dot {
+  background-color: #22c55e;
+}
+
+.connection-status.offline {
+  color: #fecaca;
+  background-color: #7f1d1d;
+}
+
+.connection-status.offline .status-dot {
+  background-color: #ef4444;
+}
+
+/* Small laptops and tablets */
+@media (max-width: 1024px) {
   .navbar {
-    flex-direction: column;
-    gap: 15px;
-    padding: 18px 10px;
+    padding: 15px 3%;
   }
 
   .logo {
@@ -70,13 +92,70 @@
   }
 
   .nav-links {
-    width: 100%;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 15px 22px;
+    gap: 16px;
   }
 
   .nav-links a {
     font-size: 14px;
+  }
+}
+
+/* Tablets */
+@media (max-width: 768px) {
+  .navbar {
+    flex-direction: column;
+    justify-content: center;
+    gap: 18px;
+    padding: 18px 15px;
+  }
+
+  .logo {
+    font-size: 24px;
+  }
+
+  .nav-links {
+    width: 100%;
+    justify-content: center;
+    gap: 15px 22px;
+  }
+}
+
+/* Mobile phones */
+@media (max-width: 480px) {
+  .navbar {
+    gap: 15px;
+    padding: 16px 10px;
+  }
+
+  .logo {
+    font-size: 22px;
+  }
+
+  .nav-links {
+    gap: 12px 16px;
+  }
+
+  .nav-links a {
+    font-size: 13px;
+  }
+
+  .connection-status {
+    font-size: 12px;
+    padding: 6px 10px;
+  }
+}
+
+/* Very small mobile screens */
+@media (max-width: 350px) {
+  .nav-links {
+    gap: 10px 12px;
+  }
+
+  .nav-links a {
+    font-size: 12px;
+  }
+
+  .logo {
+    font-size: 20px;
   }
 }
