@@ -1,26 +1,31 @@
 
 import React, { useEffect, useState } from 'react'
-import { getProducts, addToCart } from '../Services/API'
-import { saveProducts, getLocalProducts } from '../Services/IndexedDB'
+import { getProducts, addToCart, getCart } from '../Services/API'
+import { saveProducts, getLocalProducts, saveCart, getLocalCart , addToSyncQueue , getSyncQueue} from '../Services/IndexedDB'
 import "./Electronics.css"
+import { syncCart } from '../Services/Sync' 
 
 const Electronics = () => {
 
     const [products, setProducts] = useState([])
 
+    // Fetch products from backend or IndexedDB
     useEffect(() => {
 
         const fetchProducts = async () => {
 
             try {
+                // Get products from JSON Server
                 const data = await getProducts()
 
+                // Filter only electronics products
                 const electronics = data.filter((product) => {
                     return product.category === "electronics"
                 })
 
                 setProducts(electronics)
 
+                // Save products in IndexedDB for offline use
                 await saveProducts(electronics)
             }
 
@@ -28,8 +33,10 @@ const Electronics = () => {
 
                 console.log("Fetching from IndexedDB")
 
+                // Get products from IndexedDB when offline
                 const localProducts = await getLocalProducts()
 
+                // Filter only electronics products
                 const electronics = localProducts.filter((product) => {
                     return product.category === "electronics"
                 })
@@ -41,6 +48,108 @@ const Electronics = () => {
         fetchProducts()
 
     }, [])
+
+    //Automatically sync when internet returns
+useEffect(() => {
+
+    const handleOnline = () => {
+        console.log("Internet connected. Syncing cart...")
+        syncCart()
+    }
+
+    // Listen for internet connection
+    window.addEventListener("online", handleOnline)
+
+    // Remove listener when component unmounts
+    return () => {
+        window.removeEventListener("online", handleOnline)
+    }
+
+}, [])
+
+    // Add product to cart
+    const handleAddToCart = async (product) => {
+
+        // Check whether internet is available
+        if (navigator.onLine) {
+
+            try {
+                // Add product to JSON Server
+                await addToCart(product)
+
+                // Get updated cart from backend
+                const updatedCart = await getCart()
+
+                // Save updated cart in IndexedDB
+                await saveCart(updatedCart)
+
+                return
+            }
+
+            catch (error) {
+                console.log("Actual error:", error)
+            console.log("Error message:", error.message)
+            }
+        }
+
+        // Get existing cart items from IndexedDB
+        const cart = await getLocalCart()
+
+        // Check whether the selected product already exists
+        const existingProduct = cart.find((item) => {
+            return String(item.productId) === String(product.id)
+        })
+
+        let updatedCart
+
+        if (existingProduct) {
+
+            // If product exists, increase its quantity by 1
+            updatedCart = cart.map((item) => {
+
+                if (String(item.productId) === String(product.id)) {
+                    return { ...item, quantity: item.quantity + 1 }
+                }
+
+                return item
+            })
+
+        } else {
+
+            // If product does not exist, create a new cart item
+            const newProduct = {
+                id: "local-" + product.id,
+                productId: product.id,
+                productName: product.productName,
+                description: product.description,
+                price: product.price,
+                image: product.image,
+                category: product.category,
+                quantity: 1
+            }
+
+            // Add new product to existing cart array
+            updatedCart = [...cart, newProduct]
+        }
+
+        // Save updated cart in IndexedDB
+        await saveCart(updatedCart)
+        
+
+        
+   
+         await addToSyncQueue({    //Add offline operation to syncQueue
+                    type: "add",
+                    product: product
+                })
+    
+    
+        const queue = await getSyncQueue()
+        
+        console.log("Current Sync Queue:", queue)
+
+        console.log("Product added to local cart")
+    }
 
     return (
         <div>
@@ -59,7 +168,8 @@ const Electronics = () => {
                                 <p>{product.description}</p>
                                 <h4>₹{product.price}</h4>
 
-                                <button onClick={() => addToCart(product)}>
+                                {/* Call handleAddToCart when button is clicked */}
+                                <button onClick={() => handleAddToCart(product)}>
                                     Add to Cart
                                 </button>
                             </div>

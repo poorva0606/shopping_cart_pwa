@@ -2,7 +2,7 @@
 import { openDB } from 'idb'
 
 const DB_NAME = "ShoppingDB"  //DB_NAME is the database name
-const DB_VERSION = 1          //DB_VERSION controls database schema versions
+const DB_VERSION = 2          //DB_VERSION controls database schema versions
 
 
 //openDB() creates or opens an IndexedDB database
@@ -53,4 +53,69 @@ export const getLocalProducts = async () => {
     const db = await dbPromise
 
     return db.getAll("products")
+}
+
+
+
+// Save cart items
+export const saveCart = async (cartItems) => {
+
+    const db = await dbPromise
+
+    const tx = db.transaction("cart", "readwrite")
+
+    // Remove old cart data before saving updated cart
+    await tx.store.clear()
+
+    // Save all cart items
+    await Promise.all([
+        ...cartItems.map((item) => tx.store.put(item)),
+        tx.done
+    ])
+}
+
+
+// Get all cart items
+export const getLocalCart = async () => {
+
+    const db = await dbPromise
+
+    return db.getAll("cart")
+}
+
+
+
+// Add an operation to syncQueue- this will save an offline operation
+export const addToSyncQueue = async (operation) => {
+
+    const db = await dbPromise
+
+    await db.add("syncQueue", operation)
+}
+
+
+// Get all pending operations
+export const getSyncQueue = async () => {
+
+    const db = await dbPromise
+
+    return db.getAll("syncQueue")
+}
+
+
+// Delete one completed operation from syncQueue
+export const removeSyncQueueItem = async (id) => {
+
+    const db = await dbPromise
+
+    await db.delete("syncQueue", id)
+}
+
+
+// Delete all pending operations
+export const clearSyncQueue = async () => {
+
+    const db = await dbPromise
+
+    await db.clear("syncQueue")
 }
