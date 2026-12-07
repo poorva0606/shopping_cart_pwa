@@ -1,12 +1,15 @@
 
-import React, { useEffect, useState } from 'react'
+import React, { useEffect, useState, useContext } from 'react'
 import { Link } from "react-router-dom"
 import './Navbar.css'
+import { CartContext } from '../context/CartContext'
 
 const Navbar = () => {
 
   // Store internet connection status
   const [isOnline, setIsOnline] = useState(navigator.onLine)
+
+  const { cartCount } = useContext(CartContext) //cart count
 
   useEffect(() => {
 
@@ -43,7 +46,7 @@ const Navbar = () => {
         <Link to='/womens'>Womens</Link>
         <Link to='/kids'>Kids</Link>
         <Link to='/electronics'>Electronics</Link>
-        <Link to='/cart'>Cart</Link>
+        <Link to='/cart'>Cart ({cartCount})</Link>
 
         {/* Online / Offline Indicator */}
         <div className={`connection-status ${isOnline ? "online" : "offline"}`}>

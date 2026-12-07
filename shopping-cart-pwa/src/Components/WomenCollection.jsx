@@ -1,13 +1,15 @@
 
-import React, { useEffect, useState } from 'react'
+import React, { useEffect, useState , useContext} from 'react'
 import { getProducts, addToCart, getCart } from '../Services/API'
 import { saveProducts, getLocalProducts, saveCart, getLocalCart  ,  addToSyncQueue , getSyncQueue,  registerBackgroundSync} from '../Services/IndexedDB'
 import "./WomenCollection.css"
 import { syncCart } from '../Services/Sync' 
+import { CartContext } from '../context/CartContext'
 
 const WomensCollection = () => {
 
     const [products, setProducts] = useState([])
+    const { refreshCartCount } = useContext(CartContext)
 
     // Fetch products from backend or IndexedDB
     useEffect(() => {
@@ -83,6 +85,7 @@ const WomensCollection = () => {
 
                 // Save updated cart in IndexedDB
                 await saveCart(updatedCart)
+                await refreshCartCount()
 
                 return
             }
@@ -134,6 +137,7 @@ const WomensCollection = () => {
 
         // Save updated cart in IndexedDB
         await saveCart(updatedCart)
+        await refreshCartCount()
 
          await addToSyncQueue({    //Add offline operation to syncQueue
                             type: "add",

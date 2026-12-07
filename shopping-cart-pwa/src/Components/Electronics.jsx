@@ -1,13 +1,15 @@
 
-import React, { useEffect, useState } from 'react'
+import React, { useEffect, useState , useContext} from 'react'
 import { getProducts, addToCart, getCart } from '../Services/API'
 import { saveProducts, getLocalProducts, saveCart, getLocalCart , addToSyncQueue , getSyncQueue,  registerBackgroundSync} from '../Services/IndexedDB'
 import "./Electronics.css"
 import { syncCart } from '../Services/Sync' 
+import { CartContext } from '../context/CartContext'
 
 const Electronics = () => {
 
     const [products, setProducts] = useState([])
+    const { refreshCartCount } = useContext(CartContext)
 
     // Fetch products from backend or IndexedDB
     useEffect(() => {
@@ -82,6 +84,7 @@ useEffect(() => {
 
                 // Save updated cart in IndexedDB
                 await saveCart(updatedCart)
+                await refreshCartCount()
 
                 return
             }
@@ -134,6 +137,7 @@ useEffect(() => {
 
         // Save updated cart in IndexedDB
         await saveCart(updatedCart)
+        await refreshCartCount()
         
 
         
