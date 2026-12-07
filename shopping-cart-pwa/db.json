@@ -681,5 +681,76 @@
       "image": "https://images.unsplash.com/photo-1621607512214-68297480165e?w=500"
     }
   ],
-  "cart": []
+  "cart": [
+    {
+      "productId": "2",
+      "productName": "Men's Denim Jacket",
+      "description": "Stylish blue denim jacket with a modern fit.",
+      "price": 1499,
+      "image": "https://images.unsplash.com/photo-1551028719-00167b16eac5?w=500",
+      "category": "mens",
+      "quantity": 3,
+      "id": "J8neCUs3hes"
+    },
+    {
+      "productId": "46",
+      "productName": "Kids Cotton T-Shirt",
+      "description": "Soft cotton t-shirt designed for comfortable everyday wear.",
+      "price": 399,
+      "image": "https://images.unsplash.com/photo-1503919005314-30d93d07d823?w=500",
+      "category": "kids",
+      "quantity": 2,
+      "id": "VMPVQllViWk"
+    },
+    {
+      "productId": "1",
+      "productName": "Men's Casual Shirt",
+      "description": "Comfortable cotton casual shirt suitable for everyday wear.",
+      "price": 799,
+      "image": "https://images.unsplash.com/photo-1603252109303-2751441dd157?w=500",
+      "category": "mens",
+      "quantity": 1,
+      "id": "NzgQkICc__8"
+    },
+    {
+      "productId": "47",
+      "productName": "Kids Denim Jeans",
+      "description": "Comfortable denim jeans with an adjustable waist for kids.",
+      "price": 699,
+      "image": "https://images.unsplash.com/photo-1471286174890-9c112ffca5b4?w=500",
+      "category": "kids",
+      "quantity": 1,
+      "id": "-_GdQWvVuLM"
+    },
+    {
+      "productId": "28",
+      "productName": "Women's White Top",
+      "description": "Elegant white casual top perfect for everyday styling.",
+      "price": 699,
+      "image": "https://images.unsplash.com/photo-1551163943-3f6a855d1153?w=500",
+      "category": "womens",
+      "quantity": 1,
+      "id": "00YHoj3YCBI"
+    },
+    {
+      "productId": "49",
+      "productName": "Kids Sports Shoes",
+      "description": "Lightweight and comfortable sports shoes for active kids.",
+      "price": 899,
+      "image": "https://images.unsplash.com/photo-1514989940723-e8e51635b782?w=500",
+      "category": "kids",
+      "quantity": 1,
+      "id": "BJuYwH2Kz3Y"
+    },
+    {
+      "productId": "72",
+      "productName": "Digital Camera",
+      "description": "Digital camera designed to capture high-quality photos and videos.",
+      "price": 24999,
+      "image": "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=500",
+      "category": "electronics",
+      "quantity": 1,
+      "id": "yxfQ3QL3ye4"
+    }
+  ]
 }
